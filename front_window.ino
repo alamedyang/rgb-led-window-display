@@ -44,6 +44,7 @@ uint8_t colors[] = {
   1, 0, 1  // magenta
 };
 typedef enum : uint8_t {
+	MODE_PUMPKINS,
 	MODE_RAINBOW,
 	MODE_FIRE,
 	MODE_SNOWFIRE,
@@ -51,7 +52,7 @@ typedef enum : uint8_t {
 	MODE_TECHCONNECTIONS,
   NUM_MODES
 } Mode;
-int mode = MODE_TECHCONNECTIONS;
+int mode = MODE_PUMPKINS;
 
 int stripSize = END_AT - START_FROM;
 
@@ -145,8 +146,37 @@ void peppermint(uint8_t brightness = 255) {
   marchShapes(shape, shapeLength, delay, brightness, width);
 }
 
+void pumpkins(uint8_t brightness = 255) {
+  int width = 8;
+  int delay = 500;
+  int shapeLength = 20;
+  uint32_t shape[] = {
+    strip.Color(0,0,0),
+    strip.Color(0,0,0),
+    strip.gamma32(strip.ColorHSV(25 *DEGREES, 255, brightness)), // orange
+    strip.Color(0,0,0),
+    strip.Color(0,0,0),
+    strip.gamma32(strip.ColorHSV(45 *DEGREES, 255, brightness)), // yellow
+    strip.Color(0,0,0),
+    strip.Color(0,0,0),
+    strip.gamma32(strip.ColorHSV(25 *DEGREES, 255, brightness)), // orange
+    strip.gamma32(strip.ColorHSV(25 *DEGREES, 255, brightness)), // orange
+    strip.Color(0,0,0),
+    strip.Color(0,0,0),
+    strip.gamma32(strip.ColorHSV(45 *DEGREES, 255, brightness)), // yellow
+    strip.Color(0,0,0),
+    strip.Color(0,0,0),
+    strip.gamma32(strip.ColorHSV(25 *DEGREES, 255, brightness)), // orange
+    strip.Color(0,0,0),
+    strip.Color(0,0,0),
+    strip.gamma32(strip.ColorHSV(330 *DEGREES, 255, brightness*0.3)), // mauve
+    strip.gamma32(strip.ColorHSV(330 *DEGREES, 255, brightness*0.3)), // mauve
+  };
+  marchShapes(shape, shapeLength, delay, brightness, width);
+}
+
 void techConnections(uint8_t brightness = 255) {
-  int width = 3;
+  int width = 5;
   int delay = 0;
   int shapeLength = 24;
   uint32_t shape[] = {
@@ -237,6 +267,8 @@ void loop() {
     snowFire(dialBrightness);
   } else if (mode == MODE_PEPPERMINT) {
     peppermint(dialBrightness);
+  } else if (mode == MODE_PUMPKINS) {
+    pumpkins(dialBrightness);
   } else if (mode == MODE_TECHCONNECTIONS) {
     techConnections(dialBrightness);
   }
